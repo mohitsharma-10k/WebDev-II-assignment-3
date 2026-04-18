@@ -1,0 +1,99 @@
+/* ── CSS Variables ── */
+:root {
+  --bg-primary: #0a0c0f;
+  --bg-secondary: #0f1318;
+  --bg-card: #111720;
+  --bg-card-hover: #161d28;
+  --accent-green: #00ffaa;
+  --accent-green-dim: #00cc88;
+  --accent-amber: #ffb830;
+  --accent-red: #ff4455;
+  --accent-blue: #4af0ff;
+  --text-primary: #d8e8f0;
+  --text-secondary: #7a9ab0;
+  --text-muted: #3d5566;
+  --border: #1a2a38;
+  --border-bright: #1e3448;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --glow-green: 0 0 12px rgba(0, 255, 170, 0.35);
+  --glow-amber: 0 0 10px rgba(255, 184, 48, 0.4);
+  --glow-red: 0 0 10px rgba(255, 68, 85, 0.4);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 170, 0.015) 2px,
+      rgba(0, 255, 170, 0.015) 4px
+    );
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--glow-green); }
+  50%       { box-shadow: 0 0 20px rgba(0,255,170,0.55); }
+}
+
+/* ── App Layout ── */
+.app {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  animation: fadeInUp 0.5s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 100;
+}
+
+

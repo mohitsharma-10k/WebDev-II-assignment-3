@@ -1,0 +1,66 @@
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+.stat-card {
+  background: var(--bg-card);
+  padding: 1rem 1.25rem;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.stat-card:last-child {
+  border-right: none;
+}
+
+.stat-card:hover {
+  background: var(--bg-card-hover);
+}
+
+.stat-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-card--default .stat-value { color: var(--text-primary); }
+
+.stat-card--pass .stat-value {
+  color: var(--accent-green);
+  text-shadow: var(--glow-green);
+}
+
+.stat-card--fail .stat-value {
+  color: var(--accent-red);
+  text-shadow: var(--glow-red);
+}
+
+.stat-card--avg .stat-value {
+  color: var(--accent-amber);
+  text-shadow: var(--glow-amber);
+}
+
+@media (max-width: 500px) {
+  .stats-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-card:nth-child(2) { border-right: none; }
+  .stat-card:nth-child(3) { border-top: 1px solid var(--border); }
+  .stat-card:nth-child(4) { border-top: 1px solid var(--border); }
+}
